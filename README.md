@@ -36,19 +36,28 @@ A self-contained Claude Code Skill that turns Claude into a **pricing strategist
 
 ```
 pricing-evaluator/
-├── SKILL.md                      # 主入口:7 大公理 + 7 大谈判模式 + 业务谱系价格带
+├── SKILL.md                          # 主入口:元公理 + 8 大公理 + 7 大谈判模式 + 业务谱系价格带
 └── references/
-    ├── pricing-model.md          # 价格公式、客户类型系数、模块化报价底盘 M01-M14
-    ├── case-bank-2026.md         # 同行案例锚点(国内独立顾问 / 海外 Cohort 课 / 公开招标 9 案例)
-    ├── sop-cookbook.md           # 报价单 / SOW / 对赌 / 退款 / 合同 8 条款全套模板
-    └── negotiation-and-renewal.md # 谈判 5 心法 + 8 大异议话术 + 续约 / 加购 / 老客流失救火
+    ├── dbs-business-philosophy.md    # ★【v7.2 新增】DBS 商业哲学融合层(定价即产品/伪概念拆解/奥派经济学/客户心理 4 信号)
+    ├── pricing-anchors-wayne-2026.md # ★【v7.1 新增】Wayne InsightSpring 白皮书定价体系(TFSM/FLA/TAA/DSA + 规模分层锚点)
+    ├── pricing-model.md              # 价格公式、客户类型系数、模块化报价底盘 M01-M14
+    ├── case-bank-2026.md             # 同行案例锚点(国内独立顾问 / 海外 Cohort 课 / 公开招标 9 案例)
+    ├── sop-cookbook.md               # 报价单 / SOW / 对赌 / 退款 / 合同 8 条款全套模板
+    ├── negotiation-and-renewal.md    # 谈判 5 心法 + 8 大异议话术 + 续约 / 加购 / 老客流失救火
+    └── _legacy-case-history.md       # 旧版 v6 案例归档(供溯源/对比)
 ```
 
 ---
 
 ## 方法论亮点 | Core methodology highlights
 
-### 7 大定价公理 | 7 Pricing Axioms
+### ⚡ 元公理「定价即产品」 | Meta-Axiom (v7.2 新增)
+
+**「定价本身就是产品设计。¥399 季费社群和 ¥18.8 万旗舰陪跑不是同一个产品的两个价格,是两个完全不同的产品。」**
+
+价差锚:相邻价位至少 5 倍,引流款和利润款 10 倍最佳。改价 = 重设计交付,不是简单打折。
+
+### 8 大定价公理 | 8 Pricing Axioms
 1. 价值定价 > 成本定价 > 时间定价(按人天报价 = 永远卷不出红海)
 2. 三档同时报(Anchor-Decoy 结构,单一报价成交率只有三档的 40%)
 3. 锚定先行(永远先报最高档,留砍价空间)
@@ -56,8 +65,11 @@ pricing-evaluator/
 5. 大单走阶段化拆分(诊断 → 战略 → 落地三阶段)
 6. C 端 / B 端双轨独立漏斗(混算 ROI 必死)
 7. **Grand Slam Offer 价值堆叠 ≥ 10× 价格**(Hormozi 公式:Dream × Likelihood ÷ Time × Effort)
+8. **信息不对称即溢价来源(DSA 公理 · v7.1 新增)** — Wayne 白皮书三因子: 需求真实(D)+ 供给门槛低(S)+ 信息不对称(A) → 高质量服务商凭 4 特征(真实落地案例 / 自身重度 AI 用户 / 方法论沉淀 / 过程数据可查)收溢价,无需打折求成交
 
 ### 整合的外部方法论框架 | External Frameworks Integrated
+- **DBS dontbesilent 商业工具箱 v2.8**(v7.2 新增)— 商业模式 7 项检验 / 维特根斯坦伪概念拆解 / 奥派经济学主观价值论 / 5 重对标过滤 / 慢即是快 5 公理 / 阿德勒客户心理 4 信号
+- **Wayne InsightSpring 2026 企业 AI 转型白皮书**(v7.1 新增)— TFSM 接入点筛选 / FLA 自由度 - 杠杆度矩阵 / TAA 心腹叙事 / DSA 三因子 / 1-10/10-50/50-500 规模分层预算锚
 - **Hormozi Grand Slam Offer**(《$100M Offers》)— Value Stack + 5 步打包公式
 - **Russell Brunson Value Ladder 7 层**(¥0 → ¥300 万阶梯漏斗)
 - **模块化报价底盘**(M01-M14 标准模块 × 客户类型系数 × 复杂度系数 × 紧急度系数)
@@ -88,7 +100,7 @@ cp -r references ~/.claude/skills/pricing-evaluator/
 
 ### Option B:作为知识参考(适合非 Claude Code 用户)
 
-直接阅读 `SKILL.md` + `references/` 4 个 MD 文件,人工套用方法论给客户报价。完全自包含,不依赖任何运行时。
+直接阅读 `SKILL.md` + `references/` 7 个 MD 文件,人工套用方法论给客户报价。完全自包含,不依赖任何运行时。
 
 ---
 
@@ -121,8 +133,24 @@ cp -r references ~/.claude/skills/pricing-evaluator/
 
 ## 版本 | Versioning
 
-**v7.0**(2026-05) — 当前版本
-- 整合 Hormozi Grand Slam Offer + Brunson Value Ladder
+**v7.2**(2026-05-10)— 当前版本 ★
+- 融入 **DBS dontbesilent 商业工具箱 v2.8** 核心哲学
+- 元公理「定价即产品」(8 公理之上的最高定价哲学锚)
+- 商业模式 7 项检验(报价前过滤接不接单)
+- 维特根斯坦伪概念拆解(AI 转型/赋能/IP 化/战略级 6 类伪概念)
+- 奥派经济学定价底座(主观价值论 / 米塞斯人类行为学 / 哈耶克知识分散性)
+- 客户心理 4 信号诊断(执行模拟器/思考手淫/方向跳跃/知识上瘾)
+- 慢即是快 5 公理 → 高价值客户战略
+- 新增 `references/dbs-business-philosophy.md`(DBS 哲学融合层完整文档)
+
+**v7.1**(2026-05-09)— Wayne 白皮书定价体系融入
+- 第 8 公理「信息不对称即溢价来源(DSA)」
+- TFSM 接入点筛选 / FLA 自由度 - 杠杆度矩阵 / TAA 心腹叙事
+- 1-10 / 10-50 / 50-500 规模分层预算锚点
+- 新增 `references/pricing-anchors-wayne-2026.md`
+
+**v7.0**(2026-05)— Hormozi + Brunson 体系整合
+- Grand Slam Offer 价值堆叠 + Value Ladder 7 层
 - 模块化报价底盘 M01-M14
 - 公开招标 9 案例锚点 + 合同 8 条款审查
 - 学员变员工双层架构合规(培训关系 + 项目协作)
